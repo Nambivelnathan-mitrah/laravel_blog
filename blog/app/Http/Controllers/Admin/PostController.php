@@ -17,41 +17,32 @@ class PostController extends Controller
 
     public function index()
     {
-      //  $user = User::find(session('user_id'));
-       
-        $posts = Post::with('category','comments')->get();
-
+        $posts = Post::with('categories','comments')->get();           
         return view('admin.posts.index',compact('posts'));
     }
 
     public function overview()
-{
-    $posts = Post::count();
-    return view('admin.overview',compact('posts'));
-}
-
+    {
+        $posts = Post::count();
+        return view('admin.overview',compact('posts'));
+    }
 
     public function create()
     {
         $categories = Category::all();
-
         return view('admin.posts.create',compact('categories'));
     }
 
     public function store(Request $request)
     {
-      $user = User::find(Session::get('user_id'));
-
- 
-        Post::create([
-
+            $post = Post::create([
             'title'=>$request->title,
             'description'=>$request->description,
-            'category_id'=>$request->category_id,
+            'category_id'=>$request->categories[0],
             'user_id'=>auth()->id()
-
         ]);
-
+     
+        $post->categories()->attach($request->categories);
         return redirect('/admin/posts')
         ->with('success','Post Added Successfully');
     }
@@ -59,24 +50,20 @@ class PostController extends Controller
     public function edit($id)
     {
         $post = Post::findOrFail($id);
-
         $categories = Category::all();
-
         return view('admin.posts.edit',compact('post','categories'));
     }
 
     public function update(Request $request,$id)
     {
         $post = Post::findOrFail($id);
-
         $post->update([
-
             'title'=>$request->title,
             'description'=>$request->description,
-            'category_id'=>$request->category_id
-
+            'category_id'=>$request->categories[0],
         ]);
 
+        $post->categories()->sync($request->categories);
         return redirect('/admin/posts')
         ->with('success','Post Updated Successfully');
     }
@@ -84,9 +71,7 @@ class PostController extends Controller
     public function destroy($id)
     {
         $post = Post::findOrFail($id);
-
         $post->delete();
-
         return redirect('/admin/posts')
         ->with('success','Post Deleted Successfully');
     }
@@ -96,23 +81,17 @@ class PostController extends Controller
         $comments = Comment::where('post_id',$id)
         ->with('user')
         ->get();
-
         return view('admin.posts.comments',compact('comments'));
     }
 
-
     public function show($id)
     {
-
         $post = Post::with('comments','category')->findOrFail($id);
-
         $categories = Category::all();
-
         $archives = Post::selectRaw('YEAR(created_at) year, MONTHNAME(created_at) month')
                 ->orderBy('created_at','desc')
                 ->distinct()
                 ->get();
-
         return view('site.show',compact('post','categories','archives'));
     }
 }

@@ -1,18 +1,15 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
-
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
-    
     public function showLogin()
     {
         return view('login');
     }
-
 
     public function login(Request $request)
     {   
@@ -27,12 +24,10 @@ class AuthController extends Controller
         return back()->with('error', 'Invalid Admin Credentials');
     }
 
-
     public function dashboard()
     {
         return view('/admin/dashboard');
     }
-
 
     public function overview()
     {
@@ -44,10 +39,11 @@ class AuthController extends Controller
         return view('/site/post');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
-       //   $request->session()->invalidate();
-       //  $request->session()->regenerateToken();
-        return view('login');
+       Auth::logout();
+       $request->session()->invalidate();
+       $request->session()->regenerateToken();
+       return view('admin/login');
     }
 }

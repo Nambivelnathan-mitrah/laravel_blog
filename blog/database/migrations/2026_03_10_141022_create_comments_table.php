@@ -15,14 +15,9 @@ return new class extends Migration
         $table->id();
         $table->unsignedBigInteger('post_id');
         $table->unsignedBigInteger('user_id')->nullable();
-
-             $table->string('name');
-
-            $table->string('email');
-
-            $table->string('website')->nullable();
-
-
+        $table->string('name');
+        $table->string('email');
+        $table->string('website')->nullable();
         $table->text('comment');
         $table->timestamps();
 

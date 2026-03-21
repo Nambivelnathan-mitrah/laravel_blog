@@ -1,33 +1,23 @@
 @extends('site.dashboard1')
-
 @section('content')
 <div class="card mb-2 m-4">
 
 <div class="card-body">
 <h3>{{ $post->title }}</h3>
-
-<p>
-
-{{ $post->description }}
-
-</p>
+<p>{{ $post->description }}</p>
 </div>
 </div>
 <hr>
 
 <h5  class=" mb-2 m-4">{{ $post->comments->count() }} Responses</h5>
-
 @foreach($post->comments as $comment)
 
 <div class="card mb-2 m-4">
-
 <div class="card-body">
-
 <b>{{ $comment->name }}</b>  
 <br>
 <small><i>{{$comment->updated_at->format('F d, Y')}} </i></small>
 <br>
-
 <p>{{ $comment->comment }}</p>
 </div>
 </div>

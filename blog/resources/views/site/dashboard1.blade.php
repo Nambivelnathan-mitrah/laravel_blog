@@ -103,10 +103,12 @@ gap:30px;
 .one:hover {
 /* color: #5F9EA0;*/
 color:#00BFFF;
+/* color:#CCCCCC;*/
 }
 
 .one a:hover{
  color:#00BFFF;
+  /*color:#CCCCCC;*/
 }
 
 .one a {
@@ -136,7 +138,7 @@ gap:30px;
       <div class="head">
             <div class="dropdown">
 
-          <a href="/user/login"> <img src="{{asset('image/mitrahlogo.png')}}" alt="Company Logo" class="logo-img"/></a>
+          <a href="/"> <img src="{{asset('image/mitrahlogo.png')}}" alt="Company Logo" class="logo-img"/></a>
       <!-- The header text -->
       <span class="logo-text">Mitrah Blog</span>
 
@@ -144,7 +146,7 @@ gap:30px;
     </div>
 
  
-        <div class="#"><a href="/admin/login" class="btn btn-primary"  role="button">Login </a></div> 
+        <div class="#"><a href="/admin/login" class="btn btn-outline-info"  role="button">Login </a></div> 
      
 
     
@@ -161,3 +163,5 @@ gap:30px;
 
 </body>
 </html>
+
+

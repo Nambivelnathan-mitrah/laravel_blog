@@ -10,7 +10,7 @@
 
 <tr>
 
-<th class="col-1">Id</th>
+<th class="col-1">S.No</th>
 <th class="col-1">Name</th>
 <th class="col-6">Description</th>
 <th class="col-1">Edit</th>
@@ -22,7 +22,7 @@
 
 <tr>
 
-<td>{{$category->id}}</td>
+<td>{{ $loop->iteration }}</td>
 
 <td>{{$category->name}}</td>
 
@@ -35,9 +35,7 @@ Edit
 </td>
 
 <td>
-
-<form action="/admin/categories/{{$category->id}}"
-method="POST">
+<form action="/admin/categories/{{$category->id}}" method="POST">
 
 @csrf
 @method('DELETE')
@@ -45,15 +43,13 @@ method="POST">
 <button class="btn btn-sm btn-danger">
 Delete
 </button>
-
 </form>
-
 </td>
-
 </tr>
 
 @endforeach
 
 </table>
+
 
 @endsection
